@@ -1,7 +1,6 @@
 # Requirements (classified) – ITC Club Hub
 
 Version 0.2 | 2026-12-12 | Team SteavInMotion | 
-
 ## User requirements
 
 F describes a user action or business rule. NF describes a quality or constraint. The Needs column links each statement to raw-needs.csv.
@@ -104,4 +103,4 @@ Each row links to its parent user requirement in the Refines column. FR means fu
 - **Q9 (UR-11)** : The team selected mandatory phone numbers (C1). Confirm the registration step, purpose and access with the client because the brief makes phone numbers optional.
 - **C3** : The team wants administrator approval before every event is published. Record this separately in the conflict log. N-17 covers club approval only.
 
-Client confirmation of the conflict decisions is pending.
+All three conflict decisions (C1, C2 and C3) were approved by the client, Pin Seavmuy, on 2026-12-04.
