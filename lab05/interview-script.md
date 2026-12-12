@@ -14,10 +14,10 @@ Goals:
 - Thank the client, explain the purpose, ask permission to take notes
 
 ## Context (5 min)
-1. How do you check in the students' attendance?
-2. How do you store the data?
-3. How many students can attend an event?
-4. Tell me about the last event where something went wrong. What happened?
+1. Walk me through the last event your club organised, from the idea to the day after.
+2. What goes wrong most often with events today? Tell me about the last time it happened.
+3. How do you store the data?
+4. How many students can attend an event?
 
 ## Needs (8 min)
 3. ...
