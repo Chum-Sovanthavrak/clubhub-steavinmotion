@@ -31,7 +31,10 @@ Goals:
 13. What do you do when the room is full, and when can students be denied entry?
 
 ## Probing (3 min)
-- "You said *quick*: how many seconds is quick?"
+1. "You said fast: how many seconds is fast?"
+2. "You said many students: how many exactly?"
+3. "Why do you need that? What would you do with it?"
+4. Wait three seconds after each answer before the next question.
 
 ## Wrap-up (2 min)
 - What should we have asked but did not?
