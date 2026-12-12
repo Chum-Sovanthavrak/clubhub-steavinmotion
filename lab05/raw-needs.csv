@@ -1,0 +1,22 @@
+id,stakeholder,need,source,type_guess,notes
+N-01,Student,"See the events of all clubs in one place",Brief,F,
+N-02,Student,"Register for an event",Brief,F,
+N-03,Organiser,"Registration and check-in take about 1 to 3 seconds",Q5,NF,"number asked in Q5; unclear if register or check-in"
+N-04,Student,"Get a ticket ID after I register",Q6,F,"Ticket is not in the domain names; ask"
+N-05,Organiser,"Check in students at the door using the ticket ID",Q6,F,"inferred from Q6; confirm"
+N-06,Student,"Cancel my registration up to 24 hours before the event",Q11,F,"matches brief; related to C2"
+N-07,Club leader,"Get the information about students who break the cancellation policy",Q11,F,"what counts as breaking is open"
+N-08,Student,"My personal information is not visible to other students or other club owners",Q10,NF,"privacy; Lab-03 says organisers see only their own events"
+N-09,Administrator,"See students' personal information",Q10,NF,"admin can see it"
+N-10,Organiser,"Know the name, student ID and email of every student who registers",Q9,F,
+N-11,Organiser,"Phone number of students",Q9,F,"conflicts with Lab-03 data inventory (phone optional); see C1"
+N-12,Club leader,"Set how many students can attend each event",Q4,F,"capacity depends on the club owner"
+N-13,Organiser,"Deny entry when the capacity limit is reached",Q13,F,"matches brief rule on capacity"
+N-14,Club leader,"Student data is kept in the system",Q3,NF,"vague answer; storage and retention are open questions"
+N-15,Club leader,"By the first demo, create events and register for them",Q14,F,"scope hint for Sprint 1"
+N-16,Club leader,"Register my club and wait for approval",Brief,F,
+N-17,Administrator,"Approve or reject clubs",Brief,F,
+N-18,Administrator,"See a monthly activity report across clubs",Brief,F,
+N-19,Student,"Receive a reminder before the event",Brief,F,
+N-20,Organiser,"See attendance per event",Brief,F,
+N-21,Student,"Join a waiting list when an event is full",Brief,F,"Should feature; Q13 room-full part not answered"
