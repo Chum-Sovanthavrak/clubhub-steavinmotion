@@ -279,6 +279,60 @@ Scenario: Checked-in count reaches the capacity
   Then the check-in is refused with "Event is at capacity"
 ```
 
+### US-13 · See who registered
+**As an** organiser **I want** to see the name, student ID, email and phone number of every student registered for my event **so that** I can prepare badges and call students who do not show up.
+Priority: TBD · Source: FR-22, NFR-05 · Size: TBD
+
+```gherkin
+Scenario: List for my own event
+  Given I organise "Arduino 101" with 13 registered students
+  When I open the registration list of "Arduino 101"
+  Then the list shows 13 rows
+  And each row shows name, student ID, email and phone number
+
+Scenario: Event of another club
+  Given "Hackathon kickoff" is organised by someone else
+  When I open the registration list of "Hackathon kickoff"
+  Then access is denied with "You do not manage this event"
+  And no personal data is shown
+```
+
+### US-14 · See attendance per event
+**As an** organiser **I want** to see how many registered students really came **so that** the club knows the real turnout.
+Priority: TBD · Source: FR-25 · Size: TBD
+
+```gherkin
+Scenario: Partial attendance
+  Given the event "Arduino 101" has 30 registered students and 24 with status CheckedIn
+  When I open the attendance of "Arduino 101"
+  Then the page shows "24 of 30 checked in"
+
+Scenario: Nobody checked in yet
+  Given the event "Arduino 101" has 30 registered students and 0 with status CheckedIn
+  When I open the attendance of "Arduino 101"
+  Then the page shows "0 of 30 checked in"
+```
+
+### US-15 · See the monthly activity report
+**As an** administrator **I want** a monthly activity report across all clubs **so that** Student Affairs can see which clubs are active.
+Priority: TBD · Source: FR-23 · Size: TBD
+
+```gherkin
+Scenario: Month with activity
+  Given in 2026-11 "Robotics Club" had 4 events, 96 registrations and 80 CheckedIn
+  And in 2026-11 "IT Club" had 2 events, 40 registrations and 31 CheckedIn
+  When I request the report for 2026-11
+  Then the report lists both clubs with these figures
+  And the totals are 6 events, 136 registrations and 111 CheckedIn
+
+Scenario: Month without activity
+  Given no club had an event in 2026-07
+  When I request the report for 2026-07
+  Then the report shows "No activity in 2026-07"
+```
+
+---
+
 ## INVEST check
 
 | INVEST | US-06 · Register for an event and get a ticket ID |
