@@ -37,5 +37,7 @@ Goals:
 4. Wait three seconds after each answer before the next question.
 
 ## Wrap-up (2 min)
-- What should we have asked but did not?
-- Summarise the top three needs; agree how to send follow-up questions
+1. What should we have asked but did not?
+- Read back the top three needs we heard: "So the most important things for you are ___, ___ and ___. Did we get that right, and which one matters most?"
+- Ask how to send follow-up questions: "If we have more questions, can we send them through the team channel or a GitHub issue, and when could you reply?"
+- Thank the client for their time and tell them what happens next: we will write up our notes and send any open questions.
