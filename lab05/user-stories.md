@@ -165,6 +165,120 @@ Scenario: One minute after the start
   And no Registration is created
 ```
 
+### US-09 · Respect the event capacity
+**As a** club leader **I want** the capacity of my event to be a hard limit **so that** the room never overflows.
+Priority: TBD · Source: FR-13 · Size: TBD
+
+```gherkin
+Scenario: Last free place
+  Given the event "Arduino 101" has capacity 30 and 29 registered
+  When student 2025001 registers
+  Then the Registration status is Registered
+  And the event shows 0 places left
+
+Scenario: Event is full
+  Given the event "Arduino 101" has capacity 30 and 30 registered
+  When student 2025002 registers
+  Then the registration is rejected with "Event is full"
+  And the number of registered students stays 30
+
+Scenario: Two students request the last place at the same time
+  Given the event "Arduino 101" has capacity 30 and 29 registered
+  When students 2025001 and 2025002 register at the same moment
+  Then exactly one of them has status Registered
+  And the other is rejected with "Event is full"
+  And the number of registered students is 30
+```
+
+### US-10 · Cancel a registration up to 24 hours before the start
+**As a** student **I want** to cancel my registration while at least 24 hours remain **so that** my place is free for someone else and the organiser can rely on the attendance numbers.
+Priority: TBD · Source: FR-17, FR-18, FR-19 · Size: TBD
+
+```gherkin
+Scenario: Cancel exactly 24 hours before the start
+  Given student 2025001 has a Registered registration for "Arduino 101"
+  And the event starts 2026-12-18 at 14:00
+  And the current time is 2026-12-17 14:00
+  When student 2025001 cancels the registration
+  Then the Registration status is Cancelled
+  And the number of registered students decreases by 1
+
+Scenario: Cancelled place is released
+  Given the event "Arduino 101" has capacity 30 and 30 registered, including student 2025001
+  And the event starts in 3 days
+  When student 2025001 cancels the registration
+  And student 2025002 registers
+  Then the Registration status of student 2025002 is Registered
+  And the number of registered students is 30
+
+Scenario: One minute too late
+  Given student 2025001 has a Registered registration for "Arduino 101"
+  And the event starts 2026-12-18 at 14:00
+  And the current time is 2026-12-17 14:01
+  When student 2025001 cancels the registration
+  Then the cancellation is rejected with "Cancellation closed 24 hours before the start"
+  And the Registration status stays Registered
+
+Scenario: One hour before the start
+  Given student 2025001 has a Registered registration for "Arduino 101"
+  And the current time is 2026-12-18 13:00
+  When student 2025001 cancels the registration
+  Then the cancellation is rejected with "Cancellation closed 24 hours before the start"
+  And the number of registered students is unchanged
+```
+
+### US-11 · Receive a reminder
+**As a** student **I want** a reminder before an event I registered for **so that** I do not forget to come.
+Priority: TBD · Source: FR-24 · Size: TBD
+
+```gherkin
+Scenario: Reminder for an active registration
+  Given student 2025001 has a Registered registration for "Arduino 101"
+  And the event starts 2026-12-18 at 14:00
+  And the reminder lead time is 24 hours
+  When the time reaches 2026-12-17 14:00
+  Then student 2025001 receives a reminder naming "Arduino 101", 2026-12-18 and 14:00
+
+Scenario: No reminder after cancelling
+  Given student 2025001 has a Cancelled registration for "Arduino 101"
+  When the time reaches 2026-12-17 14:00
+  Then student 2025001 receives 0 reminders for "Arduino 101"
+```
+
+### US-12 · Check in a student at the door
+**As an** organiser **I want** to check in a student with their ticket ID **so that** the queue is short and I know who really came.
+Priority: TBD · Source: FR-15, FR-16 · Size: TBD
+
+```gherkin
+Scenario: Registered student with a valid ticket
+  Given student 2025001 has a Registered registration for "Arduino 101" with ticket ID T1
+  When I check in ticket T1 for "Arduino 101"
+  Then the Registration status is CheckedIn
+  And the message "Checked in" is shown with the student's name
+
+Scenario: Ticket of another event
+  Given ticket T2 belongs to the event "Hackathon kickoff"
+  When I check in ticket T2 for "Arduino 101"
+  Then the check-in is rejected with "Ticket not valid for this event"
+  And no Registration status changes
+
+Scenario: Cancelled registration
+  Given the registration with ticket T3 has status Cancelled
+  When I check in ticket T3 for "Arduino 101"
+  Then the check-in is rejected with "Registration is not active"
+
+Scenario: Already checked in
+  Given the registration with ticket T1 has status CheckedIn
+  When I check in ticket T1 again
+  Then the check-in is rejected with "Already checked in"
+  And the number of checked-in students does not change
+
+Scenario: Checked-in count reaches the capacity
+  Given the event "Arduino 101" has capacity 30 and 30 students with status CheckedIn
+  When I check in a student with a valid ticket
+  Then the check-in is refused with "Event is at capacity"
+```
+
 ## INVEST check
 
 | INVEST | US-06 · Register for an event and get a ticket ID |
