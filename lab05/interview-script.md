@@ -20,7 +20,15 @@ Goals:
 4. How many students can attend an event?
 
 ## Needs (8 min)
-3. ...
+5. How long should it take a student to register for an event?
+6. How do you check in the students' attendance?
+7. What happens at check-in when the hall Wi-Fi drops?
+8. Which devices do organisers and students use at events?
+9. What do you need to know about a student who registers?
+10. Who should not be able to see students' personal information?
+11. How do you handle the cancellation policy, and what happens to students who break it?
+12. What do you do when a student cannot come?
+13. What do you do when the room is full, and when can students be denied entry?
 
 ## Probing (3 min)
 - "You said *quick*: how many seconds is quick?"
