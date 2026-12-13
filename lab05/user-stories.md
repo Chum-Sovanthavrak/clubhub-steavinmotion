@@ -331,6 +331,58 @@ Scenario: Month without activity
   Then the report shows "No activity in 2026-07"
 ```
 
+### US-16 · Join the waiting list
+**As a** student **I want** to join the waiting list of a full event **so that** I still have a chance to attend.
+Priority: TBD · Source: FR-26 · Size: TBD
+
+```gherkin
+Scenario: Join the waiting list of a full event
+  Given the event "Arduino 101" has capacity 30 and 30 registered
+  And student 2025002 has no registration for it
+  When student 2025002 joins the waiting list
+  Then a Registration with status Waitlisted is created
+  And the number of registered students stays 30
+
+Scenario: Event still has free places
+  Given the event "Arduino 101" has capacity 30 and 29 registered
+  When student 2025002 tries to join the waiting list
+  Then the request is rejected with "Places are still available"
+  And no Waitlisted registration is created
+```
+
+### US-17 · Find my ticket ID
+**As a** student **I want** to see my registrations with their ticket IDs **so that** I can show the right ticket at the door.
+Priority: TBD · Source: FR-14 · Size: TBD
+
+```gherkin
+Scenario: View my active registration
+  Given student 2025001 has a Registered registration for "Arduino 101" with ticket ID T1
+  When student 2025001 opens "My registrations"
+  Then the list shows "Arduino 101" with status Registered and ticket ID T1
+
+Scenario: No registrations
+  Given student 2025003 has no registrations
+  When student 2025003 opens "My registrations"
+  Then the message "You have no registrations" is shown
+```
+
+### US-18 · Track the approval status of my events
+**As a** club leader **I want** to see the approval status of each event I submitted **so that** I know when students can see it.
+Priority: TBD · Source: FR-07, FR-08 · Size: TBD
+
+```gherkin
+Scenario: Event waiting for approval
+  Given "Robotics Club" submitted "Arduino 101" and it has not been reviewed
+  When the club leader opens the club's event list
+  Then "Arduino 101" is shown as "Waiting for approval"
+
+Scenario: Rejected event
+  Given the administrator rejected "Arduino 101"
+  When the club leader opens the club's event list
+  Then "Arduino 101" is shown as "Rejected"
+  And "Arduino 101" is not in the student event list
+```
+
 ---
 
 ## INVEST check
