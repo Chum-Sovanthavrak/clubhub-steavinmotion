@@ -1,5 +1,5 @@
 # User stories · ITC Club Hub
-Version 0.1 · 2026-12-13 · Team SteavInMotion
+Version 0.3 · 2026-12-13 · Team SteavInMotion
 
 ## Business rule coverage
 
@@ -15,7 +15,7 @@ Version 0.1 · 2026-12-13 · Team SteavInMotion
 
 ### US-01 · Register a club
 **As a** club leader **I want** to register my club **so that** it can publish events once it is approved.
-Priority: TBD · Source: FR-04 · Size: TBD
+Priority: TBD · Source: FR-04, FR-27 · Size: TBD
 
 ```gherkin
 Scenario: New club is pending
@@ -23,8 +23,6 @@ Scenario: New club is pending
   When I register "Robotics Club" with a description and my student ID
   Then the club status is Pending
   And the administrator sees "Robotics Club" in the list of clubs to approve
-
-Scenario: Duplicate club name
   Given a club named "Robotics Club" exists
   When I register "Robotics Club"
   Then the registration is rejected with "Club name already used"
