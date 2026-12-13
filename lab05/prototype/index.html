@@ -1,0 +1,106 @@
+<!-- lab05/prototype/index.html · open index.html#events -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club Hub prototype</title>
+  <style>
+    body { background: #f3f3f3; color: #222; font-family: sans-serif; margin: 1rem; }
+    section { display: none; max-width: 360px; padding: 1rem; background: #fff;
+              border: 2px dashed #999; line-height: 1.5; }
+    section:target { display: block; }
+    h1, h2 { margin-top: 0; }
+    .note { color: #666; font-size: 0.85rem; }
+    .btn { display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid #555;
+           background: #eee; color: #222; text-decoration: none; margin: 0.2rem 0; }
+    .full { font-weight: bold; }
+    label { display: block; margin: 0.4rem 0; }
+    input { display: block; width: 95%; padding: 0.2rem; }
+    hr { border: 0; border-top: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <p class="note">PROTOTYPE, not the real system. Test date: Thu 14 Jan 2027, 10:00. You are student Sok.</p>
+
+  <section id="events">
+    <h1>Upcoming events</h1>
+    <p><a href="#event-e01">Arduino 101 · Fri 15 Jan 2027 17:00 · 3 places left</a></p>
+    <p><a href="#event-e02">Hackathon kickoff · Sat 16 Jan 2027 09:00 · 0 places left</a></p>
+    <hr>
+    <a href="#my-registrations">My registrations</a>
+  </section>
+
+  <section id="event-e01">
+    <h2>Arduino 101</h2>
+    <p>Robotics Club · Fri 15 Jan 2027 17:00<br>
+       Room F-201 · capacity 30 · 3 places left<br>
+       Cancellation until Thu 14 Jan 2027 17:00</p>
+    <p>Build your first Arduino circuit. Bring a laptop.</p>
+    <a class="btn" href="#register-e01">Register</a> · <a href="#events">Back</a>
+  </section>
+
+  <section id="register-e01">
+    <h2>Register: Arduino 101</h2>
+    <label>Student ID <input value="e20210123"></label>
+    <label>Name <input value="Sok Dara"></label>
+    <label>Email <input value="sok.dara@example.edu.kh"></label>
+    <label>Phone number (required) <input placeholder="e.g. 012 345 678"></label>
+    <a class="btn" href="#confirm-e01">Confirm registration</a> · <a href="#event-e01">Back</a>
+  </section>
+
+  <section id="confirm-e01">
+    <h2>You are registered</h2>
+    <p>Arduino 101 · Fri 15 Jan 2027 17:00 · Room F-201<br>
+       Status: Registered<br>
+       <strong>Ticket ID: T-0042</strong><br>
+       You can cancel until Thu 14 Jan 2027 17:00.</p>
+    <a href="#my-registrations">My registrations</a> · <a href="#events">Back to events</a>
+  </section>
+
+  <section id="event-e02">
+    <h2>Hackathon kickoff</h2>
+    <p>Computer Club · Sat 16 Jan 2027 09:00<br>
+       Room A-101 · capacity 30 · <span class="full">0 places left</span></p>
+    <p class="full">This event is full.</p>
+    <p>You can join the waiting list. If a place is freed, you are registered automatically.</p>
+    <a class="btn" href="#waitlisted-e02">Join waiting list</a> · <a href="#events">Back</a>
+  </section>
+
+  <section id="waitlisted-e02">
+    <h2>You are on the waiting list</h2>
+    <p>Hackathon kickoff · Sat 16 Jan 2027 09:00<br>
+       Status: Waitlisted</p>
+    <a href="#my-registrations">My registrations</a> · <a href="#events">Back to events</a>
+  </section>
+
+  <section id="my-registrations">
+    <h2>My registrations</h2>
+    <p><strong>Arduino 101</strong> · Fri 15 Jan 2027 17:00<br>
+       Status: Registered · Ticket T-0042<br>
+       <a class="btn" href="#cancel-e01">Cancel registration</a></p>
+    <hr>
+    <p><strong>Python Night</strong> · Fri 15 Jan 2027 09:00<br>
+       Status: Registered · Ticket T-0031<br>
+       <span class="note">Cancellation closed: less than 24 hours before the start.</span></p>
+    <hr>
+    <a href="#events">Back to events</a>
+  </section>
+
+  <section id="cancel-e01">
+    <h2>Cancel registration?</h2>
+    <p>Arduino 101 · Fri 15 Jan 2027 17:00 · Ticket T-0042</p>
+    <a class="btn" href="#cancelled-e01">Yes, cancel</a> · <a href="#my-registrations">No, keep it</a>
+  </section>
+
+  <section id="cancelled-e01">
+    <h2>Registration cancelled</h2>
+    <p>Arduino 101 · Status: Cancelled<br>One place is free again.</p>
+    <a href="#my-registrations">My registrations</a> · <a href="#events">Back to events</a>
+  </section>
+
+  <script>
+    if (!location.hash) { location.hash = "#events"; }
+  </script>
+</body>
+</html>

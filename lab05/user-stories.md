@@ -23,6 +23,8 @@ Scenario: New club is pending
   When I register "Robotics Club" with a description and my student ID
   Then the club status is Pending
   And the administrator sees "Robotics Club" in the list of clubs to approve
+
+Scenario: Duplicate club name
   Given a club named "Robotics Club" exists
   When I register "Robotics Club"
   Then the registration is rejected with "Club name already used"
