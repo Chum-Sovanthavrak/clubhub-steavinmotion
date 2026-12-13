@@ -1,0 +1,36 @@
+req_id,source,story_ids,design_element,test_name,status
+FR-01,N-01,US-05,TBD (Lab-06),EventService_ListsPublishedEventsOfAllClubs,planned
+FR-02,N-15,US-03,TBD (Lab-06),EventService_CreatesEventWithAllFields,planned
+FR-03,N-12,US-03,TBD (Lab-06),Event_StoresCapacity,planned
+FR-04,N-16,US-01,TBD (Lab-06),ClubService_RejectsDuplicateName,planned
+FR-05,N-17,US-02,TBD (Lab-06),ClubService_ApprovesPendingClub,planned
+FR-06,UR-15 UR-17 C3,US-02 US-03,TBD (Lab-06),EventService_RejectsUnapprovedClub,planned
+FR-07,UR-15 C3,US-04 US-18,TBD (Lab-06),EventService_ApprovesEvent,planned
+FR-08,UR-15 C3,US-03 US-04 US-18,TBD (Lab-06),EventService_HidesUnapprovedEvent,planned
+FR-09,N-02,US-06,TBD (Lab-06),RegistrationService_RegistersEligibleStudent,planned
+FR-10,N-11 C1,US-06,TBD (Lab-06),RegistrationService_RejectsMissingPhone,planned
+FR-11,UR-02 UC-02,US-07,TBD (Lab-06),RegistrationService_RejectsDuplicate,planned
+FR-12,UR-02 UC-02,US-08,TBD (Lab-06),RegistrationService_RejectsStartedEvent,planned
+FR-13,N-13,US-09,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
+FR-14,N-04,US-06 US-17,TBD (Lab-06),RegistrationService_IssuesUniqueTicketId,planned
+FR-15,N-05,US-12,TBD (Lab-06),RegistrationService_ChecksInValidTicket,planned
+FR-16,N-13,US-12,TBD (Lab-06),RegistrationService_RejectsCheckInAtCapacity,planned
+FR-17,N-06 C2,US-10,TBD (Lab-06),RegistrationService_RejectsLateCancellation,planned
+FR-18,N-06 C2,US-10,TBD (Lab-06),RegistrationService_CancelsBeforeDeadline,planned
+FR-19,UR-06 UR-12 C2,US-10,TBD (Lab-06),RegistrationService_ReleasesPlaceOnCancel,planned
+FR-20,N-07,,TBD (Lab-06),ClubService_ListsCancellationViolations,gap
+FR-21,N-09,,TBD (Lab-06),AccessPolicy_ShowsAdminAuthorisedFields,gap
+FR-22,UR-10 UR-11 C1,US-13,TBD (Lab-06),RegistrationService_ListsAttendeesForOrganiser,planned
+FR-23,N-18,US-15,TBD (Lab-06),ReportService_BuildsMonthlyReport,planned
+FR-24,N-19,US-11,TBD (Lab-06),ReminderService_RemindsActiveRegistrations,planned
+FR-25,N-20,US-14,TBD (Lab-06),ReportService_CountsCheckedIn,planned
+FR-26,N-21,US-16,TBD (Lab-06),RegistrationService_AddsToWaitingList,planned
+NFR-01,UR-03 UR-05 QAS-02,US-12,TBD (Lab-06),RegistrationService_ChecksInWithinTimeLimit,planned
+NFR-02,UR-02 QAS-03,US-06,TBD (Lab-06),Usability_FirstTimeRegistrationWithinLimit,planned
+NFR-03,UR-02 UR-14 QAS-01,US-06,TBD (Lab-06),RegistrationRepository_PreservesDataAfterCrash,planned
+NFR-04,UR-08 UR-10 QAS-04,,TBD (Lab-06),AccessPolicy_DeniesOtherStudentData,gap
+NFR-05,UR-08 UR-10 UR-11,US-13,TBD (Lab-06),AccessPolicy_DeniesOtherClubData,planned
+NFR-06,UR-08 UR-16,,TBD (Lab-06),AccessPolicy_HidesClubMembership,gap
+NFR-07,UR-08 UR-09,,TBD (Lab-06),AccessPolicy_RestrictsAdminFields,gap
+NFR-08,UR-14 UR-20,,TBD (Lab-06),RetentionService_RemovesExpiredData,gap
+NFR-09,UR-03 UR-02,US-06,TBD (Lab-06),RegistrationService_RespondsWithinTimeLimit,planned
