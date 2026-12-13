@@ -189,6 +189,7 @@ This Software Requirements Specification (SRS) defines the functional requiremen
 ### 5.1 Assumptions and Dependencies
 - System clock timestamps used to evaluate past-event checks, the 24-hour cancellation window, and 24-hour pre-event reminders are synchronised and accurate in the test and runtime environments.
 - Client conflict decisions `C1` (mandatory phone number for event registration), `C2` (24-hour cancellation cutoff), and `C3` (individual administrator approval per event) were confirmed with **Pin Seavmuy** on `2026-12-04`.
+- **Pre-Event Reminder Lead Time (`FR-24` / `US-11`):** The 24-hour lead time prior to event start (`+/- 15` minutes tolerance) is recorded as a Release 1 operational assumption pending explicit confirmation from client **Pin Seavmuy**.
 - **`lab03/data-inventory.md` Alignment (`REV-05`):** Earlier draft notes in Lab 03 listing `phone` as optional were superseded by client decision `C1` (`2026-12-04`); `phone` is mandatory for student event registration (`FR-10`, `NFR-08`) and retained under the student account lifecycle (until account deletion/withdrawal or 6 months after graduation).
 
 ### 5.2 Glossary

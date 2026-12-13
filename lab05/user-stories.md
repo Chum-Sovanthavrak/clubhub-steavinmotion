@@ -229,13 +229,13 @@ Scenario: One hour before the start
 
 ### US-11 · Receive a reminder
 **As a** student **I want** a reminder before an event I registered for **so that** I do not forget to come.
-Priority: TBD · Source: FR-24 · Size: TBD
+Priority: Should · Source: FR-24 · Size: TBD
 
 ```gherkin
 Scenario: Reminder for an active registration
   Given student 2025001 has a Registered registration for "Arduino 101"
   And the event starts 2026-12-18 at 14:00
-  And the reminder lead time is 24 hours
+  And the assumed reminder lead time is 24 hours (srs.md Section 5.1)
   When the time reaches 2026-12-17 14:00
   Then student 2025001 receives a reminder naming "Arduino 101", 2026-12-18 and 14:00
 
@@ -244,10 +244,9 @@ Scenario: No reminder after cancelling
   When the time reaches 2026-12-17 14:00
   Then student 2025001 receives 0 reminders for "Arduino 101"
 ```
-
 ### US-12 · Check in a student at the door
 **As an** organiser **I want** to check in a student with their ticket ID **so that** the queue is short and I know who really came.
-Priority: TBD · Source: FR-15, FR-16 · Size: TBD
+Priority: Must · Source: FR-15, FR-16 · Size: TBD
 
 ```gherkin
 Scenario: Registered student with a valid ticket
@@ -274,8 +273,8 @@ Scenario: Already checked in
   And the number of checked-in students does not change
 
 Scenario: Checked-in count reaches the capacity
-  Given the event "Arduino 101" has capacity 30 and 30 students with status CheckedIn
-  When I check in a student with a valid ticket
+  Given the event "Arduino 101" has capacity 30 and 30 students already have status CheckedIn due to a manual file edit or capacity reduction
+  When I check in a 31st student with a Registered ticket T31
   Then the check-in is refused with "Event is at capacity"
 ```
 
