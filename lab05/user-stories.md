@@ -15,7 +15,7 @@ Version 0.3 · 2026-12-13 · Team SteavInMotion
 
 ### US-01 · Register a club
 **As a** club leader **I want** to register my club **so that** it can publish events once it is approved.
-Priority: TBD · Source: FR-04, FR-27 · Size: TBD
+Priority: Must · Source: FR-04, FR-27 · Size: 3
 
 ```gherkin
 Scenario: New club is pending
@@ -33,7 +33,7 @@ Scenario: Duplicate club name
 
 ### US-02 · Approve or reject a club
 **As an** administrator **I want** to approve or reject a pending club **so that** only legitimate clubs organise events.
-Priority: TBD · Source: FR-05, FR-06 · Size: TBD
+Priority: Must · Source: FR-05, FR-06 · Size: 2
 
 ```gherkin
 Scenario: Approve a pending club
@@ -51,7 +51,7 @@ Scenario: Reject a pending club
 
 ### US-03 · Submit an event for review
 **As a** club leader **I want** to create an event with title, date, time, location, capacity and description **so that** the administrator can approve it and students can register.
-Priority: TBD · Source: FR-02, FR-03, FR-06, FR-08 · Size: TBD
+Priority: Must · Source: FR-02, FR-03, FR-06, FR-08 · Size: 5
 
 ```gherkin
 Scenario: Approved club submits an event
@@ -70,7 +70,7 @@ Scenario: Club that is not approved cannot publish
 
 ### US-04 · Approve or reject an event
 **As an** administrator **I want** to approve or reject each event before it becomes visible **so that** I can spot problems in an announcement before students see it.
-Priority: TBD · Source: FR-07, FR-08 · Size: TBD
+Priority: Must · Source: FR-07, FR-08 · Size: 3
 
 ```gherkin
 Scenario: Approve an event
@@ -87,7 +87,7 @@ Scenario: Reject an event
 
 ### US-05 · Browse events
 **As a** student **I want** to see the events of all clubs in one list **so that** I can choose what to attend without visiting several pages.
-Priority: TBD · Source: FR-01 · Size: TBD
+Priority: Must · Source: FR-01 · Size: 3
 
 ```gherkin
 Scenario: Events of several clubs in one list
@@ -105,7 +105,7 @@ Scenario: Unapproved event is hidden
 
 ### US-06 · Register for an event and get a ticket ID
 **As a** student **I want** to register for an event with my phone number and receive a ticket ID **so that** I get a place, the organiser can reach me and I can identify myself at the door.
-Priority: TBD · Source: FR-09, FR-10, FR-14 · Size: TBD
+Priority: Must · Source: FR-09, FR-10, FR-14 · Size: 5
 
 ```gherkin
 Scenario: Successful registration with ticket ID
@@ -130,7 +130,7 @@ Scenario: Ticket IDs are unique
 
 ### US-07 · Prevent double registration
 **As a** student **I want** the system to stop me from registering twice for the same event **so that** I do not take two places by mistake.
-Priority: TBD · Source: FR-11 · Size: TBD
+Priority: Must · Source: FR-11 · Size: 2
 
 ```gherkin
 Scenario: Second registration is rejected
@@ -148,7 +148,7 @@ Scenario: Registering again after cancelling
 
 ### US-08 · Reject registration for past events
 **As a** student **I want** to be told when an event has already started **so that** I do not waste time on an event I cannot join.
-Priority: TBD · Source: FR-12 · Size: TBD
+Priority: Must · Source: FR-12 · Size: 2
 
 ```gherkin
 Scenario: One minute before the start
@@ -167,7 +167,7 @@ Scenario: One minute after the start
 
 ### US-09 · Respect the event capacity
 **As a** club leader **I want** the capacity of my event to be a hard limit **so that** the room never overflows.
-Priority: TBD · Source: FR-13 · Size: TBD
+Priority: Must · Source: FR-13 · Size: 3
 
 ```gherkin
 Scenario: Last free place
@@ -192,7 +192,7 @@ Scenario: Two students request the last place at the same time
 
 ### US-10 · Cancel a registration up to 24 hours before the start
 **As a** student **I want** to cancel my registration while at least 24 hours remain **so that** my place is free for someone else and the organiser can rely on the attendance numbers.
-Priority: TBD · Source: FR-17, FR-18, FR-19 · Size: TBD
+Priority: Must · Source: FR-17, FR-18, FR-19 · Size: 3
 
 ```gherkin
 Scenario: Cancel exactly 24 hours before the start
@@ -229,7 +229,7 @@ Scenario: One hour before the start
 
 ### US-11 · Receive a reminder
 **As a** student **I want** a reminder before an event I registered for **so that** I do not forget to come.
-Priority: Should · Source: FR-24 · Size: TBD
+Priority: Should · Source: FR-24 · Size: 5
 
 ```gherkin
 Scenario: Reminder for an active registration
@@ -246,7 +246,7 @@ Scenario: No reminder after cancelling
 ```
 ### US-12 · Check in a student at the door
 **As an** organiser **I want** to check in a student with their ticket ID **so that** the queue is short and I know who really came.
-Priority: Must · Source: FR-15, FR-16 · Size: TBD
+Priority: Must · Source: FR-15, FR-16 · Size: 5
 
 ```gherkin
 Scenario: Registered student with a valid ticket
@@ -280,7 +280,7 @@ Scenario: Checked-in count reaches the capacity
 
 ### US-13 · See who registered
 **As an** organiser **I want** to see the name, student ID, email and phone number of every student registered for my event **so that** I can prepare badges and call students who do not show up.
-Priority: TBD · Source: FR-22, NFR-05 · Size: TBD
+Priority: Should · Source: FR-22, NFR-05 · Size: 3
 
 ```gherkin
 Scenario: List for my own event
@@ -298,7 +298,7 @@ Scenario: Event of another club
 
 ### US-14 · See attendance per event
 **As an** organiser **I want** to see how many registered students really came **so that** the club knows the real turnout.
-Priority: TBD · Source: FR-25 · Size: TBD
+Priority: Should · Source: FR-25 · Size: 2
 
 ```gherkin
 Scenario: Partial attendance
@@ -314,7 +314,7 @@ Scenario: Nobody checked in yet
 
 ### US-15 · See the monthly activity report
 **As an** administrator **I want** a monthly activity report across all clubs **so that** Student Affairs can see which clubs are active.
-Priority: TBD · Source: FR-23 · Size: TBD
+Priority: Could · Source: FR-23 · Size: 5
 
 ```gherkin
 Scenario: Month with activity
@@ -332,7 +332,7 @@ Scenario: Month without activity
 
 ### US-16 · Join the waiting list
 **As a** student **I want** to join the waiting list of a full event **so that** I still have a chance to attend.
-Priority: TBD · Source: FR-26 · Size: TBD
+Priority: Should · Source: FR-26 · Size: 5
 
 ```gherkin
 Scenario: Join the waiting list of a full event
@@ -351,7 +351,7 @@ Scenario: Event still has free places
 
 ### US-17 · Find my ticket ID
 **As a** student **I want** to see my registrations with their ticket IDs **so that** I can show the right ticket at the door.
-Priority: TBD · Source: FR-14 · Size: TBD
+Priority: Should · Source: FR-14 · Size: 2
 
 ```gherkin
 Scenario: View my active registration
@@ -367,7 +367,7 @@ Scenario: No registrations
 
 ### US-18 · Track the approval status of my events
 **As a** club leader **I want** to see the approval status of each event I submitted **so that** I know when students can see it.
-Priority: TBD · Source: FR-07, FR-08 · Size: TBD
+Priority: Could · Source: FR-07, FR-08 · Size: 2
 
 ```gherkin
 Scenario: Event waiting for approval
