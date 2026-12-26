@@ -1,0 +1,52 @@
+@startuml
+title task2
+class "Club" as E1 {
+  - id: int
+  - name: string
+  - description: string
+  - status: ClubStatus
+  + approve(): void
+  + publish(e: Event): void
+}
+enum "ClubStatus" as E2 {
+  Pending
+  Approved
+  Rejected
+}
+class "Registration" as E3 {
+  - id: int
+  - status: RegistrationStatus
+  - registeredAt: sys_seconds
+  + cancel(now: sys_seconds, eventStart: sys_seconds): void
+  + checkIn(): void
+}
+class "Event" as E4 {
+  - id: int
+  - title: string
+  - start: sys_seconds
+  - location: string
+  - capacity: int
+  - description: string
+  - approved: bool
+  + approve(): void
+  + isInPast(now: sys_seconds): bool
+}
+class "Student" as E5 {
+  - studentId: string
+  - name: string
+  - email: string
+  - phone: string [0..1]
+}
+enum "RegistrationStatus" as E6 {
+  Registered
+  Cancelled
+  CheckedIn
+  Waitlisted
+}
+E3 ..> E6
+E1 "1" *-- "0..*" E4 : publishes
+E1 ..> E2
+E5 "1" -- "0..*" E3 : makes
+E4 "1" -- "0..*" E3 : receives
+E5 "0..*" -- "0..*" E1 : member of
+@enduml
