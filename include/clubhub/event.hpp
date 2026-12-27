@@ -6,18 +6,27 @@
 
 namespace clubhub {
 
-using TimePoint = std::chrono::sys_time<std::chrono::minutes>;
+using TimePoint = std::chrono::sys_seconds;
 
 class Event {
 public:
     Event(std::string id, std::string title, TimePoint start,
-          std::string location, int capacity);
+          std::string location, int capacity,
+          std::string description = {}, bool approved = false);
 
     const std::string& id() const noexcept { return id_; }
     const std::string& title() const noexcept { return title_; }
     TimePoint start() const noexcept { return start_; }
     const std::string& location() const noexcept { return location_; }
     int capacity() const noexcept { return capacity_; }
+
+    const std::string& description() const noexcept { return description_; }
+    bool approved() const noexcept { return approved_; }
+
+    void approve() noexcept { approved_ = true; }
+    bool isInPast(std::chrono::sys_seconds now) const noexcept {
+        return start_ < now;
+    }
 
     bool hasStarted(TimePoint now) const noexcept { return start_ <= now; }
 
@@ -27,6 +36,8 @@ private:
     TimePoint start_;
     std::string location_;
     int capacity_;
+    std::string description_;
+    bool approved_;
 };
 
 TimePoint parseTimePoint(const std::string& text);
