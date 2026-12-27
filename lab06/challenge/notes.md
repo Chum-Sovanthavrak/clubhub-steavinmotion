@@ -1,0 +1,5 @@
+# Lab-06 · Challenge notes
+
+The Software Engineering course will add a web layer with a REST API that calls ReportService and RegistrationService in the same way the CLI does. A mobile or browser client will use that API instead of reading files. A database will replace the CSV files behind the same EventRepository and RegistrationRepository interfaces. Authentication will check who the user is, so that only an Administrator can open the monthly report. The clubhub_core component and the two repository interfaces should survive unchanged. The clubhub_storage component will be replaced by a database implementation, and clubhub-cli can remain as an administration tool.
+
+Attendance rate = check-ins / registrations that are not cancelled. It is "n/a" when there are no such registrations, for example when a club had no events that month.

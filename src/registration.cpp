@@ -5,6 +5,8 @@
 #include <utility>
 
 #include "clubhub/CancellationPolicy.hpp"
+#include "clubhub/registration_rules.hpp"
+#include "clubhub/registration_service.hpp"
 
 namespace clubhub {
 
@@ -16,21 +18,12 @@ Registration::Registration(int id, std::string eventId, std::string studentId,
 
 void Registration::cancel(std::chrono::sys_seconds now,
                           std::chrono::sys_seconds eventStart) {
-    if (status_ != RegistrationStatus::Registered &&
-        status_ != RegistrationStatus::Waitlisted) {
-        throw RegistrationError("this registration cannot be cancelled");
-    }
     if (!canCancel(now, eventStart)) {
         throw RegistrationError("cancellation closes 24 h before the start");
     }
-    status_ = RegistrationStatus::Cancelled;
+    status_ = next(status_, Trigger::Cancel);
 }
 
-void Registration::checkIn() {
-    if (status_ != RegistrationStatus::Registered) {
-        throw RegistrationError("only a Registered student can check in");
-    }
-    status_ = RegistrationStatus::CheckedIn;
-}
+void Registration::checkIn() { status_ = next(status_, Trigger::CheckIn); }
 
 } // namespace clubhub
