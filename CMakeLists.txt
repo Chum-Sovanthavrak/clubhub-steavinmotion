@@ -9,8 +9,15 @@ add_library(clubhub_core
   src/event.cpp
   src/event_csv.cpp
   src/Student.cpp
-  src/ConsoleOutput.cpp)
+  src/ConsoleOutput.cpp
+  src/club.cpp
+  src/registration.cpp)
 target_include_directories(clubhub_core PUBLIC include)
+if(MSVC)
+  target_compile_options(clubhub_core PRIVATE /W4)
+else()
+  target_compile_options(clubhub_core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 
 add_executable(clubhub src/cli/main.cpp)
 target_link_libraries(clubhub PRIVATE clubhub_core)
