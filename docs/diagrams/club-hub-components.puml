@@ -1,0 +1,17 @@
+@startuml
+title Club Hub components
+component "clubhub-cli" as E1
+component "clubhub_core" as E2
+component "clubhub_storage" as E3
+() "EventRepository" as E4
+() "RegistrationRepository" as E5
+database "even.csv" as E6
+database "registrations.csv" as E7
+E3 -- E5
+E1 ..> E2 : uses
+E2 --( E4
+E3 -- E4
+E2 --( E5
+E3 ..> E6 : reads, writes.
+E3 ..> E7 : reads, writes.
+@enduml
