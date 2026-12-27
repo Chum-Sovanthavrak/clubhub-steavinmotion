@@ -1,0 +1,15 @@
+@startuml
+title registration life cycle
+state "CheckedIn" as E1
+state "Waitlisted" as E2
+state "Registered" as E3
+state "Cancelled" as E4
+E1 --> [*]
+[*] --> E2 : register [event full]
+E2 --> E3 : seatFreed
+E3 --> E1 : checkIn
+[*] --> E3 : register [seat free]
+E4 --> [*]
+E3 --> E4 : cancel [start - now >= 24 h]
+E2 --> E4 : cancel [start - now >= 24 h]
+@enduml
