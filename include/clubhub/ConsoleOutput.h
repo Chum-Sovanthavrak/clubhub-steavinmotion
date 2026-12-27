@@ -6,11 +6,9 @@
 #include <string>
 #include <string_view>
 
-namespace clubhub {
+#include "clubhub/registration.hpp"  // RegistrationStatus
 
-// Declare here only if your repository does not define it yet.
-// If it already exists, delete this enum and #include that header instead.
-enum class RegistrationStatus { Registered, Cancelled, CheckedIn, Waitlisted };
+namespace clubhub {
 
 // Upper-case word for a status: "REGISTERED", "CHECKED IN", ...
 std::string_view statusLabel(RegistrationStatus s);
