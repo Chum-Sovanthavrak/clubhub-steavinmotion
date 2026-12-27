@@ -9,9 +9,11 @@
 namespace clubhub {
 
 Event::Event(std::string id, std::string title, TimePoint start,
-             std::string location, int capacity)
+             std::string location, int capacity,
+             std::string description, bool approved)
     : id_{std::move(id)}, title_{std::move(title)}, start_{start},
-      location_{std::move(location)}, capacity_{capacity} {
+      location_{std::move(location)}, capacity_{capacity},
+      description_{std::move(description)}, approved_{approved} {
     if (id_.empty()) {
         throw std::invalid_argument("Event ID cannot be empty");
     }
