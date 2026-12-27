@@ -11,7 +11,8 @@ add_library(clubhub_core
   src/Student.cpp
   src/ConsoleOutput.cpp
   src/club.cpp
-  src/registration.cpp)
+  src/registration.cpp
+  src/registration_rules.cpp)
 target_include_directories(clubhub_core PUBLIC include)
 if(MSVC)
   target_compile_options(clubhub_core PRIVATE /W4)
@@ -44,7 +45,8 @@ include(GoogleTest)
 
 add_executable(clubhub_tests
   tests/StudentPrivacyTest.cpp
-  tests/ConsoleOutputTest.cpp)
+  tests/ConsoleOutputTest.cpp
+  tests/registration_rules_test.cpp)
 target_link_libraries(clubhub_tests PRIVATE clubhub_core GTest::gtest_main)
 gtest_discover_tests(clubhub_tests)
 
